@@ -1,0 +1,15 @@
+<div class="card mb-4">
+  <div class="card-header">
+    {{ trip.name }}
+  </div>
+
+  <div class="card-body">
+    <button type="button" class="btn btn-danger mb-3" (click)="editTrip()">EDIT TRIP</button>
+
+    <img src="assets/images/{{ trip.image }}" class="card-img-top mb-3" alt="{{ trip.name }}" />
+
+    <p class="card-text">
+      {{ trip.description }}
+    </p>
+  </div>
+</div>
