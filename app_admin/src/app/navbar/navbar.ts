@@ -18,18 +18,7 @@ export class Navbar {
   ) {}
 
   public isLoggedIn(): boolean {
-    const token = localStorage.getItem('travlr-token');
-
-    if (!token) {
-      return false;
-    }
-
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      return payload.exp > Date.now() / 1000;
-    } catch {
-      return false;
-    }
+    return this.authenticationService.isLoggedIn();
   }
 
   public onLogout(): void {
