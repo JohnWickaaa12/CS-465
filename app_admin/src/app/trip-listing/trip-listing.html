@@ -1,5 +1,7 @@
 <div class="mb-4">
-  <button type="button" class="btn btn-primary" (click)="addTrip()">Add Trip</button>
+  <button type="button" class="btn btn-primary" *ngIf="isLoggedIn()" (click)="addTrip()">
+    Add Trip
+  </button>
 </div>
 
 <div class="row">
@@ -16,7 +18,9 @@
           {{ trip.description }}
         </p>
 
-        <button type="button" class="btn btn-primary" (click)="editTrip(trip)">Edit Trip</button>
+        <button type="button" class="btn btn-primary" *ngIf="isLoggedIn()" (click)="editTrip(trip)">
+          Edit Trip
+        </button>
       </div>
     </div>
   </div>

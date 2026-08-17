@@ -1,7 +1,9 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+
 import { TripData } from '../services/trip-data';
+import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
   selector: 'app-trip-listing',
@@ -10,7 +12,9 @@ import { TripData } from '../services/trip-data';
   template: `
     <div class="container mt-4">
       <div class="mb-4">
-        <button type="button" class="btn btn-primary" (click)="addTrip()">Add Trip</button>
+        <button type="button" class="btn btn-primary" *ngIf="isLoggedIn()" (click)="addTrip()">
+          Add Trip
+        </button>
       </div>
 
       <div class="row">
@@ -28,7 +32,12 @@ import { TripData } from '../services/trip-data';
                   {{ trip.description }}
                 </p>
 
-                <button type="button" class="btn btn-danger" (click)="editTrip(trip)">
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  *ngIf="isLoggedIn()"
+                  (click)="editTrip(trip)"
+                >
                   EDIT TRIP
                 </button>
               </div>
@@ -46,6 +55,7 @@ export class TripListing implements OnInit {
   constructor(
     private tripData: TripData,
     private router: Router,
+    private authenticationService: AuthenticationService,
   ) {}
 
   ngOnInit(): void {
@@ -66,6 +76,10 @@ export class TripListing implements OnInit {
         console.error('Error retrieving trips:', error);
       },
     });
+  }
+
+  isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 
   addTrip(): void {

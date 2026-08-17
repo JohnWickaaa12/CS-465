@@ -1,12 +1,18 @@
+require("dotenv").config();
+
 var createError = require("http-errors");
 var express = require("express");
 var path = require("path");
 var cookieParser = require("cookie-parser");
 var logger = require("morgan");
 var hbs = require("hbs");
+var passport = require("passport");
 
 // Connect to MongoDB
 require("./app_api/models/db");
+
+// Load Passport configuration
+require("./app_api/config/passport");
 
 var indexRouter = require("./app_server/routes/index");
 var usersRouter = require("./app_server/routes/users");
@@ -27,12 +33,45 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 
+// Initialize Passport
+app.use(passport.initialize());
+
+// Allow Angular SPA to access the API
+app.use("/api", function (req, res, next) {
+  res.header("Access-Control-Allow-Origin", "http://localhost:4200");
+
+  res.header(
+    "Access-Control-Allow-Headers",
+    "Origin, X-Requested-With, Content-Type, Accept, Authorization",
+  );
+
+  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+
+  // Handle browser preflight requests
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(200);
+  }
+
+  next();
+});
+
 app.use("/", indexRouter);
 app.use("/users", usersRouter);
 app.use("/travel", travelRouter);
 
 // API routes
 app.use("/api", apiRouter);
+
+// Catch unauthorized errors
+app.use(function (err, req, res, next) {
+  if (err.name === "UnauthorizedError") {
+    return res.status(401).json({
+      message: err.name + ": " + err.message,
+    });
+  }
+
+  next(err);
+});
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {

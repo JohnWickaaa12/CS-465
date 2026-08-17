@@ -4,7 +4,9 @@
   </div>
 
   <div class="card-body">
-    <button type="button" class="btn btn-danger mb-3" (click)="editTrip()">EDIT TRIP</button>
+    <button type="button" class="btn btn-danger mb-3" *ngIf="isLoggedIn()" (click)="editTrip()">
+      EDIT TRIP
+    </button>
 
     <img src="assets/images/{{ trip.image }}" class="card-img-top mb-3" alt="{{ trip.name }}" />
 
